@@ -73,11 +73,11 @@ criterion-to-test mapping in the README come from that spec. The build order fol
 
 | Activity | Time |
 |---|---|
-| Planning: reading the brief, probing Fake Store, writing the spec | ~10 min |
-| Building: backend, frontend, Docker, CI | ~35 min |
-| Testing: test runs, isolated commit checks, Docker smoke tests | ~10 min |
-| Reviewing: reading every file, docs, PR | TODO(Rohit): add actual review time |
-| **Total** | TODO(Rohit) |
+| Planning: reading the brief, choosing the stack, scaffolding, probing Fake Store, writing the spec | ~20 min |
+| Building: backend, frontend, Docker, CI (tests written alongside the code) | ~35 min |
+| Testing: suite runs, Docker smoke tests, checking each commit in isolation | ~15 min |
+| Reviewing: docs, running the app locally in dev and Docker modes, final checks, PR | ~20 min |
+| **Total** | **~1 h 30 min** |
 
-The agent-assisted build ran from about 21:10 to 22:05 on 14 Dec 2026; commit timestamps show
-the progression.
+That's wall-clock time from about 21:08 to 22:35 IST on 14 Dec 2026, inside the 2–3 hour
+time-box. The commit timestamps show the progression.
