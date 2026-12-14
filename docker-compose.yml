@@ -1,0 +1,47 @@
+# Local stack: `docker compose up --build`, then open http://localhost:8080.
+# Every value below has a default; copy .env.example to .env only to override them.
+
+services:
+  web:
+    build: ./frontend
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build: ./backend
+    # No published port: nginx in `web` is the only way in, which is what makes
+    # TRUSTED_PROXIES=* safe here.
+    environment:
+      APP_NAME: Product Catalogue
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:${WEB_PORT:-8080}
+      APP_KEY: ${APP_KEY:-}
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: info
+      CACHE_STORE: file
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      TRUSTED_PROXIES: "*"
+      CATALOGUE_DRIVER: fakestore
+      CATALOGUE_CURRENCY: ${CATALOGUE_CURRENCY:-AUD}
+      CATALOGUE_FEATURED_IDS: ${CATALOGUE_FEATURED_IDS:-1,3,5,11,17}
+      CATALOGUE_CACHE_TTL: ${CATALOGUE_CACHE_TTL:-600}
+      FAKESTORE_BASE_URL: ${FAKESTORE_BASE_URL:-https://fakestoreapi.com}
+      SALES_INBOX_ADDRESS: ${SALES_INBOX_ADDRESS:-sales@example.com}
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      MAIL_FROM_ADDRESS: catalogue@example.com
+      MAIL_FROM_NAME: Product Catalogue
+    depends_on:
+      - mailpit
+
+  # Catches every email the backend sends; the "sales inbox" lives at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
