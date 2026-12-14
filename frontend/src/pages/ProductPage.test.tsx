@@ -36,6 +36,7 @@ describe('Product page', () => {
       'href',
       '/categories/jewelery',
     )
+    expect(screen.getByRole('button', { name: 'Enquire' })).toBeInTheDocument()
     expect(document.title).toBe('Dragon Station Chain Bracelet | Product Catalogue')
   })
 

@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { getProduct } from '../api/catalogue'
 import type { Product } from '../api/types'
 import { AsyncContent } from '../components/AsyncContent'
 import { Price } from '../components/Price'
 import { Rating } from '../components/Rating'
+import { EnquiryForm } from '../features/enquiry/EnquiryForm'
 import { useAsync } from '../hooks/useAsync'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { NotFoundPage } from './NotFoundPage'
@@ -23,12 +25,14 @@ export function ProductPage() {
 
   return (
     <AsyncContent state={product} notFound={<NotFoundPage title="Product not found" />}>
+      {/* keyed so the enquiry form resets when moving between products */}
       {(data) => <ProductDetails key={data.id} product={data} />}
     </AsyncContent>
   )
 }
 
 function ProductDetails({ product }: { product: Product }) {
+  const [enquiring, setEnquiring] = useState(false)
   useDocumentTitle(product.title)
 
   return (
@@ -47,6 +51,14 @@ function ProductDetails({ product }: { product: Product }) {
           <Rating rating={product.rating} />
         </div>
         <p className="product-detail__description">{product.description}</p>
+
+        {enquiring ? (
+          <EnquiryForm product={product} onCancel={() => setEnquiring(false)} />
+        ) : (
+          <button type="button" className="button button--primary" onClick={() => setEnquiring(true)}>
+            Enquire
+          </button>
+        )}
       </div>
     </article>
   )
