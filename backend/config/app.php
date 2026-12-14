@@ -123,4 +123,17 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Trusted Proxies
+    |--------------------------------------------------------------------------
+    |
+    | Comma separated IPs/CIDRs of the reverse proxies in front of the API, or
+    | "*" when the proxy is the only way in (as in docker-compose.yml). Needed
+    | so rate limiting sees the client IP rather than the proxy's.
+    |
+    */
+
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
 ];

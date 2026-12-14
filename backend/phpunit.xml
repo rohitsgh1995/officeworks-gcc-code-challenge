@@ -37,5 +37,8 @@
         <env name="CATALOGUE_CURRENCY" value="AUD"/>
         <env name="CATALOGUE_FEATURED_IDS" value="1,3,5,11,17"/>
         <env name="FAKESTORE_BASE_URL" value="https://fakestore.test"/>
+        <env name="SALES_INBOX_ADDRESS" value="sales@example.test"/>
+        <env name="ENQUIRIES_PER_MINUTE" value="5"/>
+        <env name="TRUSTED_PROXIES" value=""/>
     </php>
 </phpunit>
